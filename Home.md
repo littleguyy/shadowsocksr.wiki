@@ -118,7 +118,7 @@ We are going to install ShadowsocksR into our Downloads directory, so change int
 
 Get ShadowsocksR from Github:
 
-`git clone -b manyuser https://github.com/littleguyy/shadowsocksr.git`
+`git clone -b manyuser https://github.com/littleguyy/shadowsocksr_233.git`
 
 Note that long commands may appear on multiples lines on this web page, but you should enter them as a single command.
 
@@ -203,7 +203,7 @@ We are going to install ShadowsocksR into cd /usr/local, so change into that dir
 
 Get ShadowsocksR from Github:
 
-`sudo git clone -b manyuser https://github.com/littleguyy/shadowsocksr.git`
+`sudo git clone -b manyuser https://github.com/littleguyy/shadowsocksr_233.git`
 
 Note that long commands may appear on multiples lines on this web page, but you should enter them as a single command.
 
