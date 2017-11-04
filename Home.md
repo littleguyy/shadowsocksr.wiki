@@ -127,23 +127,23 @@ Edit your initial ShadowsocksR configuration file:
 `sudo vi /etc/shadowsocks.json`
 
 You can start with the template below. Of course, you must substitute in your values for the ShadowsocksR server IP address, port, password, encryption method, protocol, obfuscation method, and so on. Here is the template to start with:
-`{`
-`"server":"12.34.56.78",`
-`"server_ipv6":"::",`
-`"server_port":8388,`
-`"local_address":"127.0.0.1",`
-`"local_port":1080,`
-`"password":"happy2017",`
-`"timeout":300,`
-`"udp_timeout":60,`
-`"method":"aes-128-ctr",`
-`"protocol":"auth_aes128_md5",`
-`"protocol_param":"",`
-`"obfs":"tls1.2_ticket_auth",`
-`"obfs_param":"",`
-`"fast_open":false,`
-`"workers":1`
-`}`
+{
+"server":"12.34.56.78",
+"server_ipv6":"::",
+"server_port":8388,
+"local_address":"127.0.0.1",
+"local_port":1080,
+"password":"happy2017",
+"timeout":300,
+"udp_timeout":60,
+"method":"aes-128-ctr",
+"protocol":"auth_aes128_md5",
+"protocol_param":"",
+"obfs":"tls1.2_ticket_auth",
+"obfs_param":"",
+"fast_open":false,
+"workers":1
+}
 
 Press Esc if you need to escape from insert or replace mode. Type :wq to write the file to disk and quit the editor.
 
@@ -219,30 +219,29 @@ Edit the ShadowsocksR configuration file:
 
 Specify your values for the ShadowsocksR port, password, encryption method, protocol, obfuscation method, and so on. For example:
 
-`{`
-`"server": "0.0.0.0",`
-`"server_ipv6": "::",`
-`"server_port": 8388,`
-`"local_address": "127.0.0.1",`
-`"local_port": 1080,`
-`"password": "happy2017",`
-`"method": "aes-128-ctr",`
-`"protocol": "auth_aes128_md5",`
-`"protocol_param": "",`
-`"obfs": "tls1.2_ticket_auth_compatible",`
-`"obfs_param": "",`
-`"speed_limit_per_con": 0,`
-`"speed_limit_per_user": 0,`
-`"additional_ports" : {},`
-`"additional_ports_only" : false,`
-`"timeout": 120,`
-`"udp_timeout": 60,`
-`"dns_ipv6": false,`
-`"connect_verbose_info": 0,`
-`"redirect": "",`
-`"fast_open": false`
-`}`
-
+{
+"server": "0.0.0.0",
+"server_ipv6": "::",
+"server_port": 8388,
+"local_address": "127.0.0.1",
+"local_port": 1080,
+"password": "happy2017",
+"method": "aes-128-ctr",
+"protocol": "auth_aes128_md5",
+"protocol_param": "",
+"obfs": "tls1.2_ticket_auth_compatible",
+"obfs_param": "",
+"speed_limit_per_con": 0,
+"speed_limit_per_user": 0,
+"additional_ports" : {},
+"additional_ports_only" : false,
+"timeout": 120,
+"udp_timeout": 60,
+"dns_ipv6": false,
+"connect_verbose_info": 0,
+"redirect": "",
+"fast_open": false
+}
 Press Esc if you need to escape from insert or replace mode. Type :wq to write the file to disk and quit the editor.
 
 Now create the systemd service file:
@@ -251,22 +250,22 @@ Now create the systemd service file:
 
 Insert contents as follows:
 
-`[Unit]`
-`Description=ShadowsocksR server`
-`After=network.target`
-`Wants=network.target`
+[Unit]
+Description=ShadowsocksR server
+After=network.target
+Wants=network.target
 
-`[Service]`
-`Type=forking`
-`PIDFile=/var/run/shadowsocksr.pid`
-`ExecStart=/usr/bin/python /usr/local/shadowsocksr/shadowsocks/server.py --pid-file /var/run/shadowsocksr.pid -c /usr/local/shadowsocksr/user-config.json -d start`
-`ExecStop=/usr/bin/python /usr/local/shadowsocksr/shadowsocks/server.py --pid-file /var/run/shadowsocksr.pid -c /usr/local/shadowsocksr/user-config.json -d stop`
-`ExecReload=/bin/kill -HUP $MAINPID`
-`KillMode=process`
-`Restart=always`
+[Service]
+Type=forking
+PIDFile=/var/run/shadowsocksr.pid
+ExecStart=/usr/bin/python /usr/local/shadowsocksr/shadowsocks/server.py --pid-file /var/run/shadowsocksr.pid -c /usr/local/shadowsocksr/user-config.json -d start
+ExecStop=/usr/bin/python /usr/local/shadowsocksr/shadowsocks/server.py --pid-file /var/run/shadowsocksr.pid -c /usr/local/shadowsocksr/user-config.json -d stop
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=always
 
-`[Install]`
-`WantedBy=multi-user.target`
+[Install]
+WantedBy=multi-user.target
 
 Press Esc to get out of insert mode, then type :wq to write the file out and quit the editor.
 
@@ -319,55 +318,56 @@ Prevent automatic insertion of comment lines in the insertions below:
 
 Insert the following lines:
 
-`# max open files`
-`fs.file-max = 51200`
-`# socket receive buffer 64 MB`
-`net.core.rmem_max = 67108864`
-`# socket send buffer 64 MB`
-`net.core.wmem_max = 67108864`
-`# default read buffer`
-`net.core.rmem_default = 65536`
-`# default write buffer`
-`net.core.wmem_default = 65536`
-`# max processor input queue`
-`net.core.netdev_max_backlog = 4096`
-`# max backlog`
-`net.core.somaxconn = 4096`
+# max open files
+fs.file-max = 51200
+# socket receive buffer 64 MB
+net.core.rmem_max = 67108864
+# socket send buffer 64 MB
+net.core.wmem_max = 67108864
+# default read buffer
+net.core.rmem_default = 65536
+# default write buffer
+net.core.wmem_default = 65536
+# max processor input queue
+net.core.netdev_max_backlog = 4096
+# max backlog
+net.core.somaxconn = 4096
 
-`# resist SYN flood attacks`
-`net.ipv4.tcp_syncookies = 1`
-`# reuse timewait sockets when safe`
-`net.ipv4.tcp_tw_reuse = 1`
-`# turn off fast timewait sockets recycling`
-`net.ipv4.tcp_tw_recycle = 0`
-`# short FIN timeout`
-`net.ipv4.tcp_fin_timeout = 30`
-`# short keepalive time`
-`net.ipv4.tcp_keepalive_time = 1200`
-`# outbound port range`
-`net.ipv4.ip_local_port_range = 10000 65000`
-`# max SYN backlog`
-`net.ipv4.tcp_max_syn_backlog = 4096`
-`# max timewait sockets held by system simultaneously`
-`net.ipv4.tcp_max_tw_buckets = 5000`
-`# turn on TCP Fast Open on both client and server side`
-`net.ipv4.tcp_fastopen = 3`
-`# TCP receive buffer`
-`net.ipv4.tcp_rmem = 4096 87380 67108864`
-`# TCP write buffer`
-`net.ipv4.tcp_wmem = 4096 65536 67108864`
-`# turn on path MTU discovery`
-`net.ipv4.tcp_mtu_probing = 1`
+# resist SYN flood attacks
+net.ipv4.tcp_syncookies = 1
+# reuse timewait sockets when safe
+net.ipv4.tcp_tw_reuse = 1
+# turn off fast timewait sockets recycling
+net.ipv4.tcp_tw_recycle = 0
+# short FIN timeout
+net.ipv4.tcp_fin_timeout = 30
+# short keepalive time
+net.ipv4.tcp_keepalive_time = 1200
+# outbound port range
+net.ipv4.ip_local_port_range = 10000 65000
+# max SYN backlog
+net.ipv4.tcp_max_syn_backlog = 4096
+# max timewait sockets held by system simultaneously
+net.ipv4.tcp_max_tw_buckets = 5000
+# turn on TCP Fast Open on both client and server side
+net.ipv4.tcp_fastopen = 3
+# TCP receive buffer
+net.ipv4.tcp_rmem = 4096 87380 67108864
+# TCP write buffer
+net.ipv4.tcp_wmem = 4096 65536 67108864
+# turn on path MTU discovery
+net.ipv4.tcp_mtu_probing = 1
 
-`# for high-latency network, uncomment this line:`
-`net.ipv4.tcp_congestion_control = hybla`
+# for high-latency network, uncomment this line:
+net.ipv4.tcp_congestion_control = hybla
 
-`# for low-latency network, uncomment this line:`
-`# net.ipv4.tcp_congestion_control = cubic`
+# for low-latency network, uncomment this line:
+# net.ipv4.tcp_congestion_control = cubic
 
-`# for BBR, uncomment two lines:`
-`# net.core.default_qdisc=fq`
-`# net.ipv4.tcp_congestion_control=bbr`
+# for BBR, uncomment two lines:
+# net.core.default_qdisc=fq
+# net.ipv4.tcp_congestion_control=bbr
+
 
 BBR congestion control is available only in Linux kernel 4.9 upwards, e.g. in Debian 9.
 
